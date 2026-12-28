@@ -1,0 +1,27 @@
+// BOSE-MARLETTO-VEDRAL (BMV) DENEYI — EVREN 2: KLASIK KUTLECEKIM (GRAVITON YOK!)
+// Her elmas yalnizca digerinin KLASIK ortalama konumunun (mean_x, mean_y) yercekimi alanini hisseder!
+experiment "BMV_Klasik_Yercekimi_Graviton_YOK" {
+    let m_dia = 1.80e13 amu
+    let d_sep = 220.0 um
+    let dx_s  = 50.0 um
+    let sig   = 10.0 um
+    let r_cut = 1.0 um
+    space: 2D grid(64, 64) box(220.0, 220.0) um
+    entities:
+        1 * dark_matter(mass=m_dia) at (0.0, 0.0) um
+    laws:
+        kinetic_schrodinger
+    hypotheses:
+        // Klasik LOCC alani: A yalnizca <y>'yi, B yalnizca <x>'i gorur!
+        nonlinear_expr = -G_CODATA * (mass^2) / sqrt((d_sep + mean_y - x)^2 + r_cut^2) - G_CODATA * (mass^2) / sqrt((d_sep + y - mean_x)^2 + r_cut^2)
+    evolve:
+        mode = real_time
+        state_expr = (exp(-((x - dx_s)^2)/(4*sig^2)) + exp(-((x + dx_s)^2)/(4*sig^2))) * (exp(-((y - dx_s)^2)/(4*sig^2)) + exp(-((y + dx_s)^2)/(4*sig^2)))
+        time = 4.6 s
+        steps = 60
+    observe:
+        entanglement
+    invariants:
+        unitarity < 1e-12
+    plot: "bmv_klasik_yercekimi.png"
+}

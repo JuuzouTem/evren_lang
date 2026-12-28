@@ -1,0 +1,20 @@
+// 0 SATIR PYTHON! Schrodinger-Newton denklemi dogrudan nonlinear_expr olarak yazildi!
+// Istersen yarın '-1e-16 * log(rho + 1e-30)' veya 'kinetic_expr = 1e-4 * k^4' yazip baska teori dene!
+experiment "Oz_Kutlecekim_Serbest_Formul" {
+    let m_part = 5.5e10 amu
+    space: 3D grid(24, 24, 24) box(16.0, 16.0, 16.0) nm
+    entities:
+        1 * dark_matter(mass=m_part) at (0.0, 0.0, 0.0) nm
+    laws:
+        kinetic_schrodinger
+    hypotheses:
+        nonlinear_expr = -G_CODATA * (mass^2) * phi_poisson
+    evolve:
+        mode = real_time
+        sigma = 1.6 nm
+        time = 7.5 s
+        steps = 40
+    invariants:
+        unitarity < 1e-12
+    plot: "evrenlang_oz_kutlecekim.png"
+}

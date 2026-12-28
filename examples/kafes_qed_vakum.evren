@@ -1,0 +1,19 @@
+// EvrenLang Ornek 4: 2. Kuantizasyon 1+1D Kafes QED'de Hiclikten e-e+ Cifti Dogumu!
+experiment "Schwinger_Vakum_Ciftleri" {
+    space: 1D discrete_graph
+    entities:
+        1 * electron(spin=auto)
+    laws:
+        spin_bath
+    evolve:
+        mode = real_time
+        net_model = schwinger_qed
+        n_sites = 10
+        mass = 0.45
+        E_field = 1.55
+        t_max = 8.0
+        dt = 0.05
+        steps = 1
+    invariants:
+        unitarity < 1e-12
+}

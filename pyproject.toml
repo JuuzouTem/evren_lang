@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evren-motoru"
+version = "3.0.0-alpha.1"
+description = "Sifir kural, saf temel fizik ilkeleriyle moduler kuantum evren ve hipotez test motoru"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "numba>=0.59",
+    "matplotlib>=3.8",
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["evren*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

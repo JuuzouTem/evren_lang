@@ -1,0 +1,17 @@
+// EvrenLang Ornek 2: Gercek CODATA G ile 3D Schrodinger-Newton A/B Hipotez Testi!
+experiment "Oz_Kutlecekim_Hipotezi" {
+    space: 3D grid(24, 24, 24) box(16.0, 16.0, 16.0) nm
+    entities:
+        1 * dark_matter(mass=5.5e10 amu) at (0.0, 0.0, 0.0) nm
+    laws:
+        kinetic_schrodinger
+    hypotheses:
+        self_gravity(coupling = 1.0 * G_CODATA)
+    evolve:
+        mode = real_time
+        sigma = 1.6 nm
+        time = 7.5 s
+        steps = 40
+    invariants:
+        unitarity < 1e-12
+}

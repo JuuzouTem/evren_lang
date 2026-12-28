@@ -1,0 +1,19 @@
+// 4+1D Hipotez Testi: 4. uzay boyutu R_4 = 0.5 fm yaricapla kivrilmissa Hidrojen ne yapar?
+experiment "Kompakt_4D_Uzay_Sinamasi" {
+    space: 1D radial_spectral
+    entities:
+        nucleus(Z=1) at (0.0) bohr
+        1 * electron(spin=auto)
+    laws:
+        kinetic_dirac_4c
+        coulomb_exact
+        finite_nucleus
+        qed_uehling
+        qed_pauli_g2
+    hypotheses:
+        compact_4d_dim(coupling = 1.0, r4_fm = 0.5)
+    evolve:
+        mode = spectral_eigenstates
+        kappa = -1
+        mass_au = MU_H
+}

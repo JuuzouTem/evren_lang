@@ -1,0 +1,22 @@
+// 0 SATIR PYTHON! Motorun kodunda "logaritmik QM" veya "Gausson" diye hicbir sey yok!
+// Soru: -b_nl * log(rho) eklenirse 2D serbest elektron dalgasi yayilmayi durdurup solitona donusur mu?
+experiment "Logaritmik_QM_Gausson_Hipotezi" {
+    let b_nl = 0.05 ha
+    space: 2D grid(64, 64) box(24.0, 24.0) bohr
+    entities:
+        1 * electron(spin=auto) at (0.0, 0.0) bohr
+    laws:
+        kinetic_schrodinger
+    hypotheses:
+        nonlinear_expr = -b_nl * log(rho + 1e-30)
+    evolve:
+        mode = real_time
+        sigma = 1.8 bohr
+        dt = 0.05
+        steps = 120
+    invariants:
+        unitarity < 1e-12
+    sweep:
+        b_nl = 0.005 ha .. 0.30 ha steps 6 log
+    plot: "hipotez_logaritmik_qm.png"
+}

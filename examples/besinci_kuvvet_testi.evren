@@ -1,0 +1,19 @@
+// EvrenLang Ornek 3: 12-Basamak 4B Dirac + Uehling uzerinde 5. Kuvvet A/B Sinamasi!
+experiment "Besinci_Kuvvet_Sinamasi" {
+    space: 1D radial_spectral
+    entities:
+        nucleus(Z=1) at (0.0) bohr
+        1 * electron(spin=auto)
+    laws:
+        kinetic_dirac_4c
+        coulomb_exact
+        finite_nucleus
+        qed_uehling
+        qed_pauli_g2
+    hypotheses:
+        fifth_force_yukawa(coupling = 1e-9, mass_mev = 0.1)
+    evolve:
+        mode = spectral_eigenstates
+        kappa = -1
+        mass_au = MU_H
+}

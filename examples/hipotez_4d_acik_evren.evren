@@ -1,0 +1,17 @@
+// 0 SATIR PYTHON! Kullanici 4D uzayi ve -g4/(r^2 + r_p^2) yasasini dogrudan .evren'de yazar:
+experiment "Acik_4D_Uzay_Ehrenfest" {
+    let g4 = 0.5
+    let r_p = 0.84075 fm
+    space: 4D radial_spectral
+    entities:
+        nucleus(Z=1) at (0.0) bohr
+        1 * electron(spin=auto)
+    laws:
+        kinetic_schrodinger
+        potential_expr = -g4 / (r^2 + r_p^2)
+    evolve:
+        mode = spectral_eigenstates
+    sweep:
+        g4 = 0.30 .. 1.00 steps 8 lin
+    plot: "evrenlang_4d_ehrenfest.png"
+}

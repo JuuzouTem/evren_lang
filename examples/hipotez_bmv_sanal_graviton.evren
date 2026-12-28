@@ -1,0 +1,28 @@
+// BOSE-MARLETTO-VEDRAL (BMV) DENEYI — EVREN 1: KUANTUM KUTLECEKIMI (SANAL GRAVITON!)
+// 2D Konfigurasyon Uzayi: x = Elmas A'nin konumu, y = Elmas B'nin konumu!
+// Gercek CODATA G = 6.6743e-11, m = 1.8e13 amu (~30 pg nano-elmas), d = 220 um, dx = 100 um!
+experiment "BMV_Sanal_Graviton_Dolanikligi" {
+    let m_dia = 1.80e13 amu
+    let d_sep = 220.0 um
+    let dx_s  = 50.0 um
+    let sig   = 10.0 um
+    let r_cut = 1.0 um
+    space: 2D grid(64, 64) box(220.0, 220.0) um
+    entities:
+        1 * dark_matter(mass=m_dia) at (0.0, 0.0) um
+    laws:
+        kinetic_schrodinger
+    hypotheses:
+        // Sanal graviton alisverisi: her (x_A, x_B) dali kendi kuantum fazini alir!
+        potential_expr = -G_CODATA * (mass^2) / sqrt((d_sep + y - x)^2 + r_cut^2)
+    evolve:
+        mode = real_time
+        state_expr = (exp(-((x - dx_s)^2)/(4*sig^2)) + exp(-((x + dx_s)^2)/(4*sig^2))) * (exp(-((y - dx_s)^2)/(4*sig^2)) + exp(-((y + dx_s)^2)/(4*sig^2)))
+        time = 4.6 s
+        steps = 60
+    observe:
+        entanglement
+    invariants:
+        unitarity < 1e-12
+    plot: "bmv_sanal_graviton.png"
+}

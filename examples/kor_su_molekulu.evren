@@ -1,0 +1,21 @@
+// EvrenLang Ornek 1: 0 Aci / 0 VSEPR Kuraliyla Rastgele/Duzden Su Molekulu Dogusu!
+experiment "Kor_Su_Molekulu" {
+    space: 3D open
+    entities:
+        nucleus(Z=8) at (0.0, 0.0, 0.0) bohr
+        nucleus(Z=1) at (1.55, 0.25, 0.0) bohr
+        nucleus(Z=1) at (-2.15, 0.35, 0.05) bohr
+        10 * electron(spin=auto)
+    laws:
+        kinetic_schrodinger
+        coulomb_exact
+    evolve:
+        mode = relax_geometry
+        correlation = mp2
+        beta = 4.8
+        l_max = 2
+        r_box = 2.8
+    verify:
+        H2O_angle_deg tol=0.05
+        H2O_dipole_D  tol=0.15
+}
